@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated camper profile stored privately per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the camper.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from authentication provider.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the camper.",
+          "maxLength": 150,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CampRegistration": {
+      "title": "CampRegistration",
+      "description": "Adventure camp registration submission containing camper details, preferences, and booking status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Camper full legal name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of birth in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "gender": {
+          "type": "string",
+          "description": "Camper gender identity.",
+          "enum": ["Male", "Female", "Non-binary", "Prefer not to say"],
+          "maxLength": 30
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "Primary mobile contact number.",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\-\\s]{10,15}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Camper email address.",
+          "minLength": 5,
+          "maxLength": 150,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "address": {
+          "type": "string",
+          "description": "Residential street address.",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "district": {
+          "type": "string",
+          "description": "District of residence.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "description": "State of residence.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "preferredCampDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Preferred camp arrival date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "numberOfParticipants": {
+          "type": "integer",
+          "description": "Number of participants in the group (1 to 50)."
+        },
+        "selectedActivities": {
+          "type": "array",
+          "description": "Selected adventure activities (1 to 10 allowed activities)."
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "description": "Emergency contact person full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "emergencyContactNumber": {
+          "type": "string",
+          "description": "Emergency contact phone number.",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\-\\s]{10,15}$"
+        },
+        "medicalConditions": {
+          "type": "string",
+          "description": "Optional medical conditions or allergies.",
+          "maxLength": 500
+        },
+        "foodPreference": {
+          "type": "string",
+          "description": "Camp meal preference.",
+          "enum": ["Vegetarian", "Non-Vegetarian", "Vegan", "Jain"],
+          "maxLength": 30
+        },
+        "additionalMessage": {
+          "type": "string",
+          "description": "Optional notes or special requests.",
+          "maxLength": 600
+        },
+        "termsAccepted": {
+          "type": "boolean",
+          "description": "Confirmation that camp terms and conditions were accepted."
+        },
+        "privacyAccepted": {
+          "type": "boolean",
+          "description": "Confirmation that privacy consent was granted."
+        },
+        "status": {
+          "type": "string",
+          "description": "Registration workflow state.",
+          "enum": ["pending", "confirmed", "cancelled"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "dateOfBirth",
+        "gender",
+        "mobileNumber",
+        "email",
+        "address",
+        "district",
+        "state",
+        "preferredCampDate",
+        "numberOfParticipants",
+        "selectedActivities",
+        "emergencyContactName",
+        "emergencyContactNumber",
+        "foodPreference",
+        "termsAccepted",
+        "privacyAccepted",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Marker document granting camp coordinator admin permissions to a UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated camper profile documents keyed by UID."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/CampRegistration" },
+      "description": "Camp registration bookings isolated to owner or camp admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted camp coordinator admin role markers."
+    }
+  }
+}

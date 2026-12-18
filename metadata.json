@@ -1,0 +1,6 @@
+{
+  "name": "Dream Adventure Camp",
+  "description": "Explore Nature. Experience Adventure. Create Memories. Eco-friendly outdoor adventure camp in the Western Ghats of Tamil Nadu, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
